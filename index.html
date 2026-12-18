@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Compovy Music Player — seu som, do seu jeito. Baixe o reprodutor oficial para Android.">
+<title>Compovy Music Player — Ouça do seu jeito</title>
+<style>
+:root{--bg:#080b18;--panel:#11172b;--ink:#f5f7ff;--muted:#aab4d0;--blue:#39b9ff;--violet:#8b5cf6;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 12%,#24205a 0,transparent 38%),radial-gradient(ellipse at 12% 40%,#082e50 0,transparent 34%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;box-shadow:0 0 28px #398bff66}.mark svg{width:23px}
+.navlink{color:var(--muted);text-decoration:none;font-size:.93rem}
+.hero{padding:92px 0 76px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}
+.eyebrow{color:#8bdcff;text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;font-weight:800}
+h1{font-size:clamp(2.8rem,6vw,5.3rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0 22px}
+.gradient{background:linear-gradient(90deg,#72dcff,#a88bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.12rem;color:var(--muted);max-width:590px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:15px 22px;border-radius:14px;text-decoration:none;font-weight:850;transition:.2s}
+.btn-primary{background:linear-gradient(100deg,#27b9f6,#8061f5);color:white;box-shadow:0 12px 36px #397bff55}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-secondary{border:1px solid var(--line);color:var(--ink);background:#ffffff08}
+.note{font-size:.82rem;color:#8995b5;margin-top:15px}
+.visual{min-height:390px;display:grid;place-items:center;position:relative}
+.glow{position:absolute;width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,#16b8ff88,#925bff88);filter:blur(55px)}
+.phone{position:relative;width:220px;height:390px;border:7px solid #303954;border-radius:34px;background:linear-gradient(160deg,#141e3c,#090d1c);box-shadow:0 28px 80px #0009,0 0 0 1px #ffffff20;transform:rotate(5deg);padding:18px 14px}
+.speaker{width:54px;height:5px;background:#3d4865;border-radius:9px;margin:0 auto 28px}
+.cover{height:160px;border-radius:20px;background:linear-gradient(145deg,#22b7f4,#5c5be8 55%,#b05bff);display:grid;place-items:center;box-shadow:inset 0 0 40px #fff2}
+.cover svg{width:78px;filter:drop-shadow(0 6px 12px #0005)}
+.track{font-weight:800;text-align:center;margin:18px 0 2px}.artist{text-align:center;color:#9ca9c8;font-size:.78rem}
+.progress{height:4px;background:#35405c;border-radius:8px;margin:20px 4px 8px}.progress:after{content:"";display:block;width:43%;height:100%;background:#66d8ff;border-radius:8px}
+.controls{display:flex;justify-content:center;gap:25px;align-items:center;color:#d9e5ff}.play{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#38c5ff,#8b5cf6);display:grid;place-items:center;color:white}
+section{padding:58px 0}.section-title{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;margin:0 0 12px}.section-sub{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 34px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#ffffff0d,#ffffff04)}.feature .ico{font-size:1.5rem}.feature h3{margin:12px 0 6px}.feature p{margin:0;color:var(--muted);font-size:.94rem}
+.download{margin:35px 0 80px;padding:44px 28px;text-align:center;border:1px solid #7c8cff44;border-radius:26px;background:linear-gradient(120deg,#142d50cc,#30205bcc);box-shadow:0 20px 70px #0004}
+.download p{color:#c0cbe5}.download .actions{justify-content:center}
+footer{border-top:1px solid var(--line);padding:25px 0 38px;color:#8792ae;font-size:.85rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0 45px;gap:15px}.visual{min-height:370px}.features{grid-template-columns:1fr}.navlink{display:none}h1{font-size:3.25rem}.download{padding:34px 18px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav>
+  <a class="brand" href="#" aria-label="Compovy início"><span class="mark"><svg viewBox="0 0 24 24" fill="white"><path d="M9 18V5l12-2v13" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="6" cy="18" r="3" fill="white"/><circle cx="18" cy="16" r="3" fill="white"/></svg></span> COMPOVY</a>
+  <a class="navlink" href="#recursos">Recursos</a>
+  <a class="navlink" href="#download">Download Android</a>
+</nav>
+</header>
+<main>
+<div class="wrap">
+<section class="hero">
+ <div>
+  <div class="eyebrow">Música no seu ritmo</div>
+  <h1>Seu som.<br><span class="gradient">Seu momento.</span></h1>
+  <p class="lead">Conheça o Compovy Music Player, o reprodutor de música para Android feito para deixar sua experiência musical sempre à mão.</p>
+  <div class="actions">
+   <a class="btn btn-primary" href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/download/V1.0.0/app-debug.3.apk">↓&nbsp; BAIXAR COMPOVY</a>
+   <a class="btn btn-secondary" href="#recursos">Conhecer o aplicativo</a>
+  </div>
+  <div class="note">Versão oficial V1.0.0 · Android · Download pelo GitHub</div>
+ </div>
+ <div class="visual" aria-label="Ilustração decorativa de um celular com reprodutor de música">
+  <div class="glow"></div><div class="phone"><div class="speaker"></div>
+   <div class="cover"><svg viewBox="0 0 100 100" fill="none"><path d="M20 58c0-18 14-32 32-32s32 14 32 32" stroke="white" stroke-width="7" stroke-linecap="round"/><path d="M31 58v16M69 58v16" stroke="white" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="58" r="8" fill="white"/></svg></div>
+   <div class="track">Sua música</div><div class="artist">Compovy Music Player</div><div class="progress"></div>
+   <div class="controls"><span>↶</span><span class="play">▶</span><span>↷</span></div>
+  </div>
+ </div>
+</section>
+<section id="recursos">
+ <h2 class="section-title">Sua biblioteca, do seu jeito</h2>
+ <p class="section-sub">Uma experiência para curtir suas músicas no Android com praticidade e controle.</p>
+ <div class="features">
+  <article class="feature"><div class="ico">♫</div><h3>Reprodução de música</h3><p>Tenha suas músicas reunidas em um só lugar e aproveite sua biblioteca no celular.</p></article>
+  <article class="feature"><div class="ico">▤</div><h3>Playlists</h3><p>Organize suas faixas em listas e monte a sequência que combina com cada momento.</p></article>
+  <article class="feature"><div class="ico">◉</div><h3>Sua experiência</h3><p>Uma interface pensada para deixar os controles e sua música sempre por perto.</p></article>
+ </div>
+</section>
+<section class="download" id="download">
+ <div class="eyebrow">Disponível para Android</div>
+ <h2 class="section-title">Leve o Compovy com você</h2>
+ <p>Baixe a versão oficial V1.0.0 diretamente da publicação do Compovy no GitHub.</p>
+ <div class="actions"><a class="btn btn-primary" href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/download/V1.0.0/app-debug.3.apk">↓&nbsp; BAIXAR COMPOVY AGORA</a></div>
+ <div class="note">Ao instalar, o Android poderá pedir autorização para instalar aplicativos desta fonte.</div>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>© 2026 Compovy Music Player</span><a href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/tag/V1.0.0">Publicação oficial no GitHub ↗</a></footer>
+</body></html>
