@@ -13,85 +13,96 @@ header{padding:26px 6%;display:flex;justify-content:space-between;align-items:ce
 .hero{padding:55px 6% 35px;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center;max-width:1200px;margin:auto}
 h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:0 0 18px} h1 em{font-style:normal;color:var(--yellow)}
 p{color:#d8defe;line-height:1.65;font-size:17px} .btn{display:inline-block;background:var(--yellow);color:#17152c;text-decoration:none;font-weight:900;padding:16px 25px;border-radius:14px;margin-top:14px;box-shadow:0 8px 24px #0005}
-.hero img{width:100%;max-width:430px;display:block;margin:auto;border-radius:22px;box-shadow:0 0 42px #1677ff55,0 24px 60px #0008}
+.hero img{width:100%;max-width:520px;display:block;margin:auto;border-radius:22px;box-shadow:0 24px 60px #0008}
 section{max-width:1200px;margin:auto;padding:42px 6%} h2{font-size:30px;margin:0 0 12px} .sub{margin-top:0}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
 .gallery img{width:100%;display:block;border-radius:20px;box-shadow:0 15px 35px #0007;border:1px solid #ffffff25}
 .feature{background:#ffffff0b;border:1px solid #ffffff20;border-radius:18px;padding:20px}
-.app-showcase{max-width:1100px;margin:30px auto;padding:30px 6%;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(135deg,#ffffff0d,#ffffff05);box-shadow:0 16px 38px #0003}
-.app-showcase h3{font-size:25px;margin:0 0 10px;color:var(--yellow)}
-.app-showcase p{margin:8px 0 16px}
-.app-media{min-height:190px;margin:20px 0;padding:24px;border:2px dashed #ffffff55;border-radius:18px;background:#080f2d88;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#d8defe}
-.app-media strong{font-size:17px;color:var(--white);margin-bottom:8px}
-.app-media span{font-size:14px;line-height:1.5;max-width:560px}
-.app-media img,.app-media video{display:block;width:100%;max-width:760px;max-height:440px;object-fit:contain;margin:12px auto;border-radius:14px}
-.app-action{display:inline-block;text-align:center;padding:15px 23px;border:1px solid var(--yellow);border-radius:13px;background:var(--yellow);color:#17152c;text-decoration:none;font-weight:900;box-shadow:0 8px 24px #0004}
-.app-action:hover{filter:brightness(1.08)}
-.app-divider{max-width:1000px;margin:38px auto;border:0;border-top:1px solid #ffffff30}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.app-link{display:block;text-align:center;padding:17px 14px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff0d;color:var(--white);text-decoration:none;font-weight:800;transition:background .2s,border-color .2s}
+.app-link:hover{background:#ffffff1b;border-color:var(--yellow)}
+.app-link small{display:block;color:#d8defe;font-weight:400;margin-top:6px;line-height:1.4}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 footer{text-align:center;padding:28px;color:#c6ccef;border-top:1px solid #ffffff22}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.gallery,.features{grid-template-columns:1fr}.app-showcase{padding:24px 5%}.app-media{min-height:160px}.gallery img{max-width:440px;margin:auto}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.gallery,.features,.apps{grid-template-columns:1fr}.gallery img{max-width:440px;margin:auto}}
+
+/* Organização das áreas dos aplicativos, mantendo a identidade visual existente */
+.app-area{margin:28px auto;padding:28px 6%;max-width:1200px;border:1px solid #ffffff22;border-radius:18px;background:#ffffff0b}
+.app-area h3{color:var(--yellow);font-size:25px;margin:0 0 10px}
+.app-area p{margin:8px 0 16px}
+.app-media{margin:18px 0;text-align:center}
+.app-media img,.app-media video{display:block;width:100%;max-width:760px;max-height:430px;object-fit:contain;margin:12px auto;border-radius:16px;box-shadow:0 15px 35px #0007}
+.app-link{display:inline-block;text-align:center;padding:15px 22px;border:1px solid var(--yellow);border-radius:14px;background:var(--yellow);color:#17152c;text-decoration:none;font-weight:900;margin-top:8px}
+.app-divider{max-width:1050px;margin:30px auto;border:0;border-top:1px solid #ffffff30}
+.brand video{display:block;width:auto;max-width:230px;height:66px;object-fit:contain;border-radius:10px}
+@media(max-width:760px){header{gap:12px;flex-wrap:wrap}.brand video{max-width:175px;height:58px}.app-area{padding:22px 5%}}
+
 </style>
 </head>
 <body>
-<header><div class="brand">COMPOVY<span>MUSIC PLAYER</span></div><a class="btn" href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/download/V1.0.0/app-debug.3.apk">BAIXAR APK</a></header>
+<header><div class="brand"><video autoplay muted loop playsinline preload="metadata" aria-label="Logotipo animado do Compovy Music Player"><source src="assets/logo%20player.mp4" type="video/mp4"></video></div><a class="btn" href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/download/V1.0.0/app-debug.3.apk">BAIXAR APK</a></header>
 <main>
 <div class="hero">
 <div><h1>Sua música,<br><em>do seu jeito.</em></h1>
 <p>Conheça o Compovy Music Player: sua biblioteca musical, playlists, álbuns e reprodução em uma experiência feita para acompanhar você.</p>
 <a class="btn" href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/download/V1.0.0/app-debug.3.apk">BAIXAR COMPOVY</a>
 <p><small>Versão disponibilizada: V1.0.0 • Android</small></p></div>
-<img src="assets/compovy-music-player-montagem.gif" alt="Animação do logo Compovy Music Player">
+<img src="assets/compovy-promocional.jpg" alt="Arte promocional do Compovy Music Player">
 </div>
-<section id="outros-aplicativos">
-<h2>Conheça os outros aplicativos Compovy</h2>
-<p class="sub">Cada projeto tem seu próprio espaço para apresentar logotipo, imagens, vídeos e informações. Os acessos ficam separados para não misturar os conteúdos.</p>
+<section id="aplicativos">
+<h2>Conheça os aplicativos Compovy</h2>
+<p class="sub">Cada aplicativo tem sua própria apresentação, imagens, vídeos e acesso.</p>
 
-<!-- ÁREA DO COMPOVY MUSIC ANTIGO: coloque aqui o logo, fotos e/ou vídeo deste aplicativo. -->
-<div class="app-showcase" id="compovy-music">
+<div class="app-area" id="compovy-music-play">
+<h3>Compovy Music Play</h3>
+<p>Seu reprodutor musical para organizar a biblioteca, álbuns e playlists e acompanhar suas músicas.</p>
+<div class="app-media">
+<img src="assets/compovy-biblioteca.jpg" alt="Biblioteca do Compovy Music Play">
+<img src="assets/compovy-albuns.jpg" alt="Álbuns do Compovy Music Play">
+<img src="assets/compovy-tocando.jpg" alt="Tela de reprodução do Compovy Music Play">
+</div>
+<a class="app-link" href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/download/V1.0.0/app-debug.3.apk">BAIXAR COMPOVY MUSIC PLAYER</a>
+</div>
+<hr class="app-divider">
+
+<div class="app-area" id="compovy-music">
 <h3>Compovy Music</h3>
-<p>Conheça o projeto Compovy Music e veja suas funcionalidades, novidades e demonstrações.</p>
-<div class="app-media">
-<strong>Espaço para o logo, fotos ou vídeo do Compovy Music</strong>
-<span>Área reservada para apresentar este aplicativo. Para adicionar conteúdo, substitua este quadro por imagens ou um vídeo dentro desta seção.</span>
-</div>
-<a class="app-action" href="https://compomusic.hatchable.site" target="_blank" rel="noopener noreferrer">ACESSAR COMPOVY MUSIC</a>
+<p>Área exclusiva para as informações, imagens e demonstrações do Compovy Music.</p>
+<a class="app-link" href="https://compomusic.hatchable.site" target="_blank" rel="noopener noreferrer">ACESSAR COMPOVY MUSIC</a>
 </div>
 <hr class="app-divider">
 
-<!-- ÁREA DO COMPOVY VS: coloque aqui o logo, fotos e/ou vídeo do repertório. -->
-<div class="app-showcase" id="compovy-vs">
-<h3>Compovy VS – Repertório</h3>
-<p>Um espaço para apresentar o Compovy VS, explicar seus recursos e mostrar imagens ou vídeos do repertório.</p>
+<div class="app-area" id="compovy-music-novo">
+<h3>Compovy Music Novo</h3>
+<p>Apresentação da nova versão, com identidade visual e materiais próprios.</p>
 <div class="app-media">
-<strong>Espaço para o logo, fotos ou vídeo do Compovy VS</strong>
-<span>Adicione aqui os materiais de divulgação exclusivos do Compovy VS, sem misturar com os outros aplicativos.</span>
+<video autoplay muted loop playsinline preload="metadata" aria-label="Logotipo animado do Compovy Music Novo">
+<source src="assets/WhatsApp%20Video%202026-12-16%20at%2023.44.23.mp4" type="video/mp4">
+Seu navegador não conseguiu reproduzir este vídeo.
+</video>
 </div>
-<a class="app-action" href="https://compovy-vs.hatchable.site" target="_blank" rel="noopener noreferrer">ACESSAR COMPOVY VS – REPERTÓRIO</a>
+<a class="app-link" href="https://compovy-music-novo.hatchable.site/?ref=d4DEsqoOOwX4pOBaCQkc1w" target="_blank" rel="noopener noreferrer">ACESSAR COMPOVY MUSIC NOVO</a>
 </div>
 <hr class="app-divider">
 
-<!-- ÁREA DO COMPOVY MUSIC NOVO: coloque aqui o novo logo, fotos e/ou vídeo. -->
-<div class="app-showcase" id="compovy-music-novo">
-<h3>Compovy Music – Novo</h3>
-<p>Apresentação da nova versão do Compovy Music. Use este espaço para destacar o novo logotipo, vídeos de demonstração, capturas de tela e informações.</p>
-<div class="app-media">
-<strong>Espaço para o novo logo, fotos ou vídeo do Compovy Music</strong>
-<span>O novo logotipo e os materiais de apresentação deste projeto ficam nesta área. O botão de acesso aparece logo abaixo.</span>
+<div class="app-area" id="vs-profissional">
+<h3>VS Profissional</h3>
+<p>Área exclusiva para apresentar o VS Profissional, suas funcionalidades e materiais próprios.</p>
+<a class="app-link" href="https://compovy-vs.hatchable.site" target="_blank" rel="noopener noreferrer">ACESSAR VS PROFISSIONAL</a>
 </div>
-<a class="app-action" href="https://compovy-music-novo.hatchable.site/?ref=d4DEsqoOOwX4pOBaCQkc1w" target="_blank" rel="noopener noreferrer">ACESSAR COMPOVY MUSIC – NOVO</a>
+<hr class="app-divider">
+
+<div class="app-area" id="compovy-chords">
+<h3>Compovy Chords</h3>
+<p>Área reservada para as informações, imagens, demonstrações e acesso do Compovy Chords.</p>
+<p><small>O botão de acesso será incluído quando o link oficial for confirmado.</small></p>
 </div>
 </section>
-<section><h2>Conheça o aplicativo</h2><p class="sub">Veja algumas telas reais do Compovy Music Player.</p>
-<div class="gallery">
-<img src="assets/compovy-biblioteca.jpg" alt="Tela da biblioteca musical do Compovy">
-<img src="assets/compovy-albuns.jpg" alt="Tela de álbuns do Compovy">
-<img src="assets/compovy-tocando.jpg" alt="Tela de reprodução do Compovy">
-</div></section>
+
 <section><h2>Seu som, suas escolhas</h2><div class="features">
 <div class="feature"><h3>Biblioteca musical</h3><p>Encontre suas músicas e navegue pela coleção.</p></div>
 <div class="feature"><h3>Playlists e álbuns</h3><p>Organize e acesse suas seleções musicais.</p></div>
 <div class="feature"><h3>Reprodução</h3><p>Uma tela dedicada para acompanhar suas músicas.</p></div>
 </div><a class="btn" href="https://github.com/prmagnodacosta-netizen/COMPOVY-REPRODUTOR/releases/download/V1.0.0/app-debug.3.apk">BAIXAR COMPOVY AGORA</a></section>
-</main><footer>Compovy Music Player • Página oficial de divulgação</footer>
+</main><footer>Compovy • Página oficial de divulgação dos aplicativos</footer>
 </body></html>
